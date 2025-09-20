@@ -2,6 +2,8 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Docs for [DrizzelORM](https://orm.drizzle.team/docs/get-started/postgresql-new)
+
 First, run the development server:
 
 ```bash
