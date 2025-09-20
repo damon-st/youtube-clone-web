@@ -4,6 +4,8 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 Docs for [DrizzelORM](https://orm.drizzle.team/docs/get-started/postgresql-new)
 
+Add [Upstash](https://upstash.com/)
+
 First, run the development server:
 
 ```bash
