@@ -6,6 +6,8 @@ Docs for [DrizzelORM](https://orm.drizzle.team/docs/get-started/postgresql-new)
 
 Add [Upstash](https://upstash.com/)
 
+Worflow guie use [Upstash](https://upstash.com/docs/workflow/quickstarts/vercel-nextjs#step-2%3A-run-the-development-server)
+
 First, run the development server:
 
 ```bash
