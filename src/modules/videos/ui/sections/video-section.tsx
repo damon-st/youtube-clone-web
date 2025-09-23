@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 import { trpc } from "@/trpc/client";
 import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import VideoPlayer from "../components/video-player";
+import VideoPlayer, { VideoPlayerSkeleton } from "../components/video-player";
 import VideoBanner from "../components/video-banner";
-import VideoTopRow from "../components/video-top-row";
+import VideoTopRow, { VideoTopRowSekeleton } from "../components/video-top-row";
 import { useAuth } from "@clerk/nextjs";
 
 type Props = {
@@ -15,12 +15,21 @@ type Props = {
 export default function VideoSection({ videoId }: Props) {
   return (
     <ErrorBoundary fallback={<div>ERROR</div>}>
-      <Suspense fallback={<p>LOADING....</p>}>
+      <Suspense fallback={<VideoSectionSkeleton />}>
         <VideoSectionSuspense videoId={videoId} />
       </Suspense>
     </ErrorBoundary>
   );
 }
+
+const VideoSectionSkeleton = () => {
+  return (
+    <>
+      <VideoPlayerSkeleton />
+      <VideoTopRowSekeleton />
+    </>
+  );
+};
 
 const VideoSectionSuspense = ({ videoId }: Props) => {
   const utils = trpc.useUtils();

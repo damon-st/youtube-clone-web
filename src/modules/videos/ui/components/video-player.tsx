@@ -8,6 +8,10 @@ type VideoPlayerProps = {
   onPlay?: () => void;
 };
 
+export const VideoPlayerSkeleton = () => {
+  return <div className=" aspect-video bg-black rounded-xl"></div>;
+};
+
 export default function VideoPlayer({
   autoPlay,
   onPlay,
