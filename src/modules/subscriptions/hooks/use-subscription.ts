@@ -20,6 +20,7 @@ export const useSubscription = ({
     onSuccess: () => {
       toast.success("Subscribed");
       //   TODO REINVALIDATE SUBSCTION.GEMANY,users.getOne
+      utils.videos.getManySubscribed.invalidate();
       if (fromVideoId) {
         utils.videos.getOne.invalidate({ id: fromVideoId });
       }
@@ -36,6 +37,7 @@ export const useSubscription = ({
     onSuccess: () => {
       toast.success("Unsubscribed");
       //   TODO REINVALIDATE SUBSCTION.GEMANY,users.getOne
+      utils.videos.getManySubscribed.invalidate();
       if (fromVideoId) {
         utils.videos.getOne.invalidate({ id: fromVideoId });
       }
