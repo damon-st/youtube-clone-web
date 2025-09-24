@@ -18,6 +18,7 @@ import { and, eq, getTableColumns, inArray, isNotNull } from "drizzle-orm";
 import { z } from "zod";
 import { UTApi } from "uploadthing/server";
 import { workflow } from "@/lib/workflow";
+import { APP_URL } from "@/constants";
 
 export const videosRouter = createTRPCRouter({
   getOne: baseProcedure
@@ -101,7 +102,7 @@ export const videosRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const { id: userId } = ctx.user;
       const { workflowRunId } = await workflow.trigger({
-        url: `${process.env.NEXT_PUBLIC_APP_URL}/api/videos/workflows/description`,
+        url: `${APP_URL}/api/videos/workflows/description`,
         body: { userId, videoId: input.id },
       });
       return workflowRunId;
@@ -111,7 +112,7 @@ export const videosRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const { id: userId } = ctx.user;
       const { workflowRunId } = await workflow.trigger({
-        url: `${process.env.NEXT_PUBLIC_APP_URL}/api/videos/workflows/title`,
+        url: `${APP_URL}/api/videos/workflows/title`,
         body: { userId, videoId: input.id },
       });
       return workflowRunId;
@@ -121,7 +122,7 @@ export const videosRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const { id: userId } = ctx.user;
       const { workflowRunId } = await workflow.trigger({
-        url: `${process.env.NEXT_PUBLIC_APP_URL}/api/videos/workflows/thumbnail`,
+        url: `${APP_URL}/api/videos/workflows/thumbnail`,
         body: { userId, videoId: input.id, prompt: input.prompt },
       });
       return workflowRunId;

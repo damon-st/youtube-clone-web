@@ -54,6 +54,7 @@ import { THUMBNAIL_FALLBACK } from "@/modules/videos/constants";
 import { ThumbnailUploadModal } from "../components/thumbnail-upload-modal";
 import { ThumbnailGenerateModal } from "../components/thumbnail-generate-modal";
 import { Skeleton } from "@/components/ui/skeleton";
+import { APP_URL } from "@/constants";
 
 type FormSectionProps = {
   videoId: string;
@@ -130,7 +131,7 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
   const router = useRouter();
 
   //TODO: Change if deploying outide of vercel
-  const fullUrl = `${process.env.NEXT_PUBLIC_APP_URL}/videos/${videoId}`;
+  const fullUrl = `${APP_URL}/videos/${videoId}`;
 
   const [isCopied, setIsCopied] = useState(false);
   const [thumbnailModalOpen, setThumbnailModalOpen] = useState(false);

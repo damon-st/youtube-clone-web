@@ -10,7 +10,7 @@ import UserInfo from "@/modules/users/ui/components/user-info";
 import { cva, type VariantProps } from "class-variance-authority";
 import Link from "next/link";
 import VideoMenu from "./video-menu";
-import VideoThuumnail from "./video-thumbnail";
+import VideoThuumnail, { VideoThuumnailSkelton } from "./video-thumbnail";
 import { VideoGetManyOutput } from "@/modules/videos/types";
 import { useMemo } from "react";
 
@@ -43,15 +43,48 @@ interface VideoRowCardProps extends VariantProps<typeof videoRowCardVariants> {
   onRemove?: () => void;
 }
 
-export const VideoRowCardSkeleton = () => {
+export const VideoRowCardSkeleton = ({
+  size = "default",
+}: VariantProps<typeof videoRowCardVariants>) => {
   return (
-    <div>
-      <Skeleton className="aspect-video" />
+    <div className={videoRowCardVariants({ size })}>
+      {/* THUBMNAIL SKETON */}
+      <div className={thubnailVariants({ size })}>
+        <VideoThuumnailSkelton />
+      </div>
+      {/* INFO SKETOL */}
+      <div className="flex-1 min-w-0">
+        <div className="flex justify-between gap-x-2">
+          <div className="flex-1 min-w-0">
+            <Skeleton
+              className={cn("h-5 w-[40%]", size == "compact" && "h-4 w-[40%]")}
+            />
+            {size == "default" && (
+              <>
+                <Skeleton className="h-4 w-[20%] mt1" />
+                <div className="flex items-center gap-2 my-3">
+                  <Skeleton className="size-8 rounded-full" />
+                  <Skeleton className="h-4 w-24" />
+                </div>
+              </>
+            )}
+            {size == "compact" && (
+              <>
+                <Skeleton className="h-4 w-[50%] mt-1" />
+              </>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
 
-export const VideoRowCard = ({ data, size, onRemove }: VideoRowCardProps) => {
+export const VideoRowCard = ({
+  data,
+  size = "default",
+  onRemove,
+}: VideoRowCardProps) => {
   const compactViews = useMemo(() => {
     return Intl.NumberFormat("en", {
       notation: "compact",

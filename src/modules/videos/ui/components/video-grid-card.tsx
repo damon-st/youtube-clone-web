@@ -1,11 +1,19 @@
 import { VideoGetManyOutput } from "@/modules/videos/types";
 import Link from "next/link";
-import VideoThuumnail from "./video-thumbnail";
-import { VideoInfo } from "./video-info";
+import VideoThuumnail, { VideoThuumnailSkelton } from "./video-thumbnail";
+import { VideoInfo, VideoInfoSkeleton } from "./video-info";
 
 type Props = {
   data: VideoGetManyOutput["items"][number];
   onRemove?: () => void;
+};
+export const VideoGridCardSkeleton = () => {
+  return (
+    <div className="flex flex-col gap-2 w-full">
+      <VideoThuumnailSkelton />
+      <VideoInfoSkeleton />
+    </div>
+  );
 };
 
 export default function VideoGridCard({ data, onRemove }: Props) {

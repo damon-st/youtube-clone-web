@@ -4,8 +4,13 @@ import { DEFAULT_LIMIT } from "@/constants";
 import { trpc } from "@/trpc/client";
 import { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { VideoRowCard } from "../components/video-row-card";
-import VideoGridCard from "../components/video-grid-card";
+import {
+  VideoRowCard,
+  VideoRowCardSkeleton,
+} from "../components/video-row-card";
+import VideoGridCard, {
+  VideoGridCardSkeleton,
+} from "../components/video-grid-card";
 import { InfiniteScroll } from "@/components/global/infinite-scroll";
 
 type Props = {
@@ -16,12 +21,29 @@ type Props = {
 export default function SuggetionsSection({ videoId, isManual }: Props) {
   return (
     <ErrorBoundary fallback={<div>Error</div>}>
-      <Suspense fallback={<p>LOADING...</p>}>
+      <Suspense fallback={<SuggetionsSectionSkeleton />}>
         <SuggetionsSectionSuspense isManual={isManual} videoId={videoId} />
       </Suspense>
     </ErrorBoundary>
   );
 }
+
+const SuggetionsSectionSkeleton = () => {
+  return (
+    <>
+      <div className="hidden md:block space-y-3">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <VideoRowCardSkeleton key={index} size={"compact"} />
+        ))}
+      </div>
+      <div className="block md:hidden space-y-10">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <VideoGridCardSkeleton key={index} />
+        ))}
+      </div>
+    </>
+  );
+};
 
 const SuggetionsSectionSuspense = ({ videoId, isManual }: Props) => {
   const [suggestions, query] =

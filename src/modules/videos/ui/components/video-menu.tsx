@@ -5,6 +5,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { APP_URL } from "@/constants";
 import {
   ListPlusIcon,
   MoreVerticalIcon,
@@ -25,7 +26,7 @@ export default function VideoMenu({
   variant = "ghost",
 }: VideoMenuProps) {
   const onShare = async () => {
-    const fullUrl = `${process.env.NEXT_PUBLIC_APP_URL}/videos/${videoId}`;
+    const fullUrl = `${APP_URL}/videos/${videoId}`;
     try {
       await navigator.clipboard.writeText(fullUrl);
       toast.success("Link copied to the clipboard");
