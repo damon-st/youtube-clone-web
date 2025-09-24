@@ -11,6 +11,8 @@ import {
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
+  ChevronDownIcon,
+  ChevronUpIcon,
   MessageSquareIcon,
   MoreVerticalIcon,
   ThumbsDownIcon,
@@ -20,15 +22,23 @@ import {
 import { useAuth, useClerk } from "@clerk/nextjs";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
+import CommentForm from "./comment-form";
+import CommentReplies from "./comment-replies";
 
 type Props = {
   comment: CommentsGetManyOutput["items"][number];
+  variant?: "reply" | "comment";
 };
 
-export default function CommentItem({ comment }: Props) {
+export default function CommentItem({ comment, variant = "comment" }: Props) {
   const { userId } = useAuth();
   const utils = trpc.useUtils();
   const clerk = useClerk();
+
+  const [isReplyOpen, setIsReplyOpen] = useState(false);
+  const [isRepliesOpemn, setIsRepliesOpemn] = useState(false);
+
   const remove = trpc.comments.remove.useMutation({
     onSuccess: () => {
       toast.success("Comment delete");
@@ -76,6 +86,11 @@ export default function CommentItem({ comment }: Props) {
     dislike.mutate({ commentId: comment.id });
   };
 
+  const onSuccessReply = () => {
+    setIsReplyOpen(false);
+    setIsRepliesOpemn(true);
+  };
+
   const isPending = like.isPending || dislike.isPending;
 
   return (
@@ -83,7 +98,7 @@ export default function CommentItem({ comment }: Props) {
       <div className="flex gap-4 ">
         <Link href={`/users/${comment.userId}`}>
           <UserAvatar
-            size={"lg"}
+            size={variant == "comment" ? "lg" : "sm"}
             imageUrl={comment.user.imageUrl}
             name={comment.user.name}
           />
@@ -135,6 +150,16 @@ export default function CommentItem({ comment }: Props) {
                 {comment.dislikeCount}
               </span>
             </div>
+            {variant === "comment" && (
+              <Button
+                variant={"ghost"}
+                size={"sm"}
+                className="h-8"
+                onClick={() => setIsReplyOpen(true)}
+              >
+                Reply
+              </Button>
+            )}
           </div>
         </div>
         <DropdownMenu modal={false}>
@@ -144,10 +169,12 @@ export default function CommentItem({ comment }: Props) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => {}}>
-              <MessageSquareIcon className="size-4" />
-              Reply
-            </DropdownMenuItem>
+            {variant == "comment" && (
+              <DropdownMenuItem onClick={() => setIsReplyOpen(true)}>
+                <MessageSquareIcon className="size-4" />
+                Reply
+              </DropdownMenuItem>
+            )}
             {comment.user.clerkId === userId && (
               <DropdownMenuItem onClick={handleRemove}>
                 <TrashIcon className="size-4" />
@@ -157,6 +184,32 @@ export default function CommentItem({ comment }: Props) {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+      {isReplyOpen && variant == "comment" && (
+        <div className="mt-4 pl-14">
+          <CommentForm
+            variant="reply"
+            parentId={comment.id}
+            videoId={comment.videoId}
+            onCancel={() => setIsReplyOpen(false)}
+            onSuccess={onSuccessReply}
+          />
+        </div>
+      )}
+      {comment.replyCount > 0 && variant === "comment" && (
+        <div className="pl-14">
+          <Button
+            variant={"tertiary"}
+            size={"sm"}
+            onClick={() => setIsRepliesOpemn((current) => !current)}
+          >
+            {isRepliesOpemn ? <ChevronUpIcon /> : <ChevronDownIcon />}
+            {comment.replyCount} replies
+          </Button>
+        </div>
+      )}
+      {comment.replyCount > 0 && variant == "comment" && isRepliesOpemn && (
+        <CommentReplies parentId={comment.id} videoId={comment.videoId} />
+      )}
     </div>
   );
 }
