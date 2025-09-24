@@ -163,6 +163,16 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
       toast.error("Something error");
     },
   });
+  const revalidate = trpc.videos.revalidate.useMutation({
+    onSuccess: () => {
+      utils.studio.getMany.invalidate();
+      utils.studio.getOne.invalidate({ id: videoId });
+      toast.success("Video revalidated");
+    },
+    onError: () => {
+      toast.error("Something error");
+    },
+  });
   const restoreThumbnail = trpc.videos.restoreThumbnail.useMutation({
     onSuccess: () => {
       utils.studio.getMany.invalidate();
@@ -215,6 +225,9 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
   };
   const handleGenerateDescription = () => {
     generateDescription.mutate({ id: videoId });
+  };
+  const handleRevalidate = () => {
+    revalidate.mutate({ videoId });
   };
 
   const handleGenerateThumbnail = () => {
@@ -273,6 +286,10 @@ const FormSectionSuspense = ({ videoId }: FormSectionProps) => {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={handleRevalidate}>
+                    <RotateCcwIcon className="size-4 mr-2" />
+                    Revalidate
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleDelete}>
                     <TrashIcon className="size-4 mr-2" />
                     Delete

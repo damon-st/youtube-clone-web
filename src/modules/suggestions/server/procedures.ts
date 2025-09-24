@@ -54,6 +54,7 @@ export const suggestionsRouter = createTRPCRouter({
         .innerJoin(users, eq(videos.userId, users.id))
         .where(
           and(
+            eq(videos.visibility, "public"),
             ne(videos.id, videoId),
             existingVideo.categoryId
               ? eq(videos.categoryId, existingVideo.categoryId)
