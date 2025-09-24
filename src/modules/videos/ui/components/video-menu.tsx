@@ -22,7 +22,7 @@ interface VideoMenuProps {
 export default function VideoMenu({
   videoId,
   onRemove,
-  variant,
+  variant = "ghost",
 }: VideoMenuProps) {
   const onShare = async () => {
     const fullUrl = `${process.env.NEXT_PUBLIC_APP_URL}/videos/${videoId}`;
@@ -35,7 +35,7 @@ export default function VideoMenu({
   };
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant={variant} size={"icon"} className="rounded-full">
           <MoreVerticalIcon />

@@ -15,6 +15,10 @@ export default async function VideoPageId({ params }: Props) {
     videoId: videoId,
     limit: DEFAULT_LIMIT,
   });
+  void trpc.suggestions.getMany.prefetchInfinite({
+    limit: DEFAULT_LIMIT,
+    videoId,
+  });
   return (
     <HydrateClient>
       <VideoView videoId={videoId} />
