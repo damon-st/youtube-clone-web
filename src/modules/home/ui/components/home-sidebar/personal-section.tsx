@@ -11,6 +11,7 @@ import {
 import { useAuth, useClerk } from "@clerk/nextjs";
 import { HistoryIcon, ListVideoIcon, ThumbsUpIcon } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const itmes = [
   {
@@ -36,6 +37,7 @@ const itmes = [
 export default function PersonalSection() {
   const { isSignedIn } = useAuth();
   const clerk = useClerk();
+  const panthname = usePathname();
   return (
     <SidebarGroup>
       <SidebarGroupLabel>You</SidebarGroupLabel>
@@ -52,7 +54,7 @@ export default function PersonalSection() {
                 }} //TODO: Do somehtin on click
                 tooltip={item.title}
                 asChild
-                isActive={false} //TODO: Change to llok at current pathane
+                isActive={panthname === item.url} //TODO: Change to llok at current pathane
               >
                 <Link href={item.url} className="flex items-center gap-4">
                   <item.icon />

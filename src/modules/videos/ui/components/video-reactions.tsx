@@ -27,7 +27,7 @@ export default function VideoReactions({
   const like = trpc.videoReactions.like.useMutation({
     onSuccess: () => {
       utils.videos.getOne.invalidate({ id: videoId });
-      // TODO: Invalide "liked" playlist
+      utils.playlist.getLiked.invalidate();
     },
     onError: (error) => {
       toast.error("Something went wrong");
@@ -39,7 +39,7 @@ export default function VideoReactions({
   const dislike = trpc.videoReactions.dislike.useMutation({
     onSuccess: () => {
       utils.videos.getOne.invalidate({ id: videoId });
-      // TODO: Invalide "liked" playlist
+      utils.playlist.getLiked.invalidate();
     },
     onError: (error) => {
       toast.error("Something went wrong");
