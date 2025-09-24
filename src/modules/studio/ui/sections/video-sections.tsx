@@ -163,10 +163,14 @@ function VideosSectionSuspense() {
                   <TableCell className="text-sm truncate">
                     {format(new Date(video.createdAt), "d MMMM yyy")}
                   </TableCell>
-                  <TableCell className="text-right text-sm">Views</TableCell>
-                  <TableCell className="text-right text-sm">Comments</TableCell>
+                  <TableCell className="text-right text-sm">
+                    {video.viewCount}
+                  </TableCell>
+                  <TableCell className="text-right text-sm">
+                    {video.commentCount}
+                  </TableCell>
                   <TableCell className="text-right text-sm pr-6">
-                    Links
+                    {video.likeCount}
                   </TableCell>
                 </TableRow>
               ))}

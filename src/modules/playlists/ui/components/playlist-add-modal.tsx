@@ -37,22 +37,24 @@ export const PlaylistAddModal = ({
   );
 
   const addVideo = trpc.playlist.addVideo.useMutation({
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast.success("Video added to playlist");
       utils.playlist.getMany.invalidate();
       utils.playlist.getManyForVideo.invalidate({ videoId });
-      // TODO:Invalidate playlists.getOne
+      utils.playlist.getOne.invalidate({ id: data.playlistId });
+      utils.playlist.getVideos.invalidate({ playlistId: data.playlistId });
     },
     onError: () => {
       toast.error("Something went wrong");
     },
   });
   const removeVideo = trpc.playlist.removeVideo.useMutation({
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast.success("Video added to playlist");
       utils.playlist.getMany.invalidate();
       utils.playlist.getManyForVideo.invalidate({ videoId });
-      // TODO:Invalidate playlists.getOne
+      utils.playlist.getOne.invalidate({ id: data.playlistId });
+      utils.playlist.getVideos.invalidate({ playlistId: data.playlistId });
     },
     onError: () => {
       toast.error("Something went wrong");
