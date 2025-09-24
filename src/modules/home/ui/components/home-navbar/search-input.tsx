@@ -6,9 +6,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useState } from "react";
 
 export default function SearchInput() {
-  const router = useRouter();
-  const [value, setValue] = useState("");
   const searchParams = useSearchParams();
+  const query = searchParams.get("query") || "";
+  const categoryId = searchParams.get("categoryId");
+  const router = useRouter();
+  const [value, setValue] = useState(query);
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const url = new URL("/search", APP_URL);
@@ -17,13 +19,13 @@ export default function SearchInput() {
     if (newQuery === "") {
       url.searchParams.delete("query");
     }
-    const categoryId = searchParams.get("categoryId");
     if (categoryId) {
       url.searchParams.set("categoryId", encodeURIComponent(categoryId));
     }
     setValue(newQuery);
     router.push(url.toString());
   };
+
   return (
     <form onSubmit={handleSearch} className="flex w-full max-w-[600px]">
       <div className="relative w-full">
