@@ -1,12 +1,21 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { UserButton, SignInButton, SignedIn, SignedOut } from "@clerk/nextjs";
-import { ClapperboardIcon, UserCircleIcon } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  UserButton,
+  SignInButton,
+  SignedIn,
+  SignedOut,
+  useAuth,
+} from "@clerk/nextjs";
+import { ClapperboardIcon, UserCircleIcon, UserIcon } from "lucide-react";
 
 export default function AuthButton() {
+  const { isLoaded } = useAuth();
   // TODO: add different auth states
   return (
     <>
+      {!isLoaded && <Skeleton className="size-10 rounded-full" />}
       <SignedIn>
         <UserButton>
           <UserButton.MenuItems>
@@ -15,9 +24,13 @@ export default function AuthButton() {
               href="/studio"
               labelIcon={<ClapperboardIcon className="size-4" />}
             />
+            <UserButton.Link
+              label="My profile"
+              href="/users/current"
+              labelIcon={<UserIcon className="size-4" />}
+            />
           </UserButton.MenuItems>
         </UserButton>
-        {/* Add menu items for studio and User profile */}
       </SignedIn>
       <SignedOut>
         <SignInButton mode="modal">

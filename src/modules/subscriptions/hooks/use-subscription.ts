@@ -18,9 +18,10 @@ export const useSubscription = ({
 
   const subscribe = trpc.subscriptions.create.useMutation({
     onSuccess: () => {
-      toast.success("Subscribed");
+      toast.success("Subscribed", { closeButton: true });
       //   TODO REINVALIDATE SUBSCTION.GEMANY,users.getOne
       utils.videos.getManySubscribed.invalidate();
+      utils.users.getOne.invalidate({ id: userId });
       if (fromVideoId) {
         utils.videos.getOne.invalidate({ id: fromVideoId });
       }
@@ -35,9 +36,10 @@ export const useSubscription = ({
 
   const unsubscribe = trpc.subscriptions.remove.useMutation({
     onSuccess: () => {
-      toast.success("Unsubscribed");
+      toast.success("Unsubscribed", { closeButton: true });
       //   TODO REINVALIDATE SUBSCTION.GEMANY,users.getOne
       utils.videos.getManySubscribed.invalidate();
+      utils.users.getOne.invalidate({ id: userId });
       if (fromVideoId) {
         utils.videos.getOne.invalidate({ id: fromVideoId });
       }
