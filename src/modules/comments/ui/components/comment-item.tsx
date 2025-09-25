@@ -96,7 +96,7 @@ export default function CommentItem({ comment, variant = "comment" }: Props) {
   return (
     <div className="w-full">
       <div className="flex gap-4 ">
-        <Link href={`/users/${comment.userId}`}>
+        <Link prefetch href={`/users/${comment.userId}`}>
           <UserAvatar
             size={variant == "comment" ? "lg" : "sm"}
             imageUrl={comment.user.imageUrl}
@@ -104,7 +104,7 @@ export default function CommentItem({ comment, variant = "comment" }: Props) {
           />
         </Link>
         <div className="flex flex-col min-w-0 flex-1">
-          <Link href={`/users/${comment.userId}`}>
+          <Link prefetch href={`/users/${comment.userId}`}>
             <div className="flex items-center gap-2 mb-0.5">
               <span className="font-medium text-sm pb-0.5 hover:underline">
                 {comment.user.name}

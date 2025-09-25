@@ -19,7 +19,7 @@ export const VideoGridCardSkeleton = () => {
 export default function VideoGridCard({ data, onRemove }: Props) {
   return (
     <div className="flex flex-col gap-2 w-full group">
-      <Link href={`/videos/${data.id}`}>
+      <Link prefetch href={`/videos/${data.id}`}>
         <VideoThuumnail
           imageUrl={data.thumbnailUrl}
           previewUrl={data.previewUrl}

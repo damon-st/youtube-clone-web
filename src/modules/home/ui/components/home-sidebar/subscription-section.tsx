@@ -61,6 +61,7 @@ export default function SubscriptionSection() {
                     isActive={panthname === `/users/${subscription.user.id}`} //TODO: Change to llok at current pathane
                   >
                     <Link
+                      prefetch
                       href={`/users/${subscription.user.id}`}
                       className="flex items-center gap-4"
                     >
@@ -81,6 +82,7 @@ export default function SubscriptionSection() {
                 isActive={panthname === "/subscriptions"}
               >
                 <Link
+                  prefetch
                   href={"/subscriptions"}
                   className="flex items-center gap-4"
                 >

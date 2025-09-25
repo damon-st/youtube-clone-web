@@ -37,19 +37,19 @@ export const VideoInfo = ({ data, onRemove }: VideoInfoProps) => {
   const videoLink = `/videos/${data.id}`;
   return (
     <div className="flex gap-3 ">
-      <Link href={userLink}>
+      <Link prefetch href={userLink}>
         <UserAvatar imageUrl={data.user.imageUrl} name={data.user.name} />
       </Link>
       <div className="min-w-0 flex-1">
-        <Link href={videoLink}>
+        <Link prefetch href={videoLink}>
           <h3 className="font-medium line-clamp-1 lg:line-clamp-2 text-base break-words">
             {data.title}
           </h3>
         </Link>
-        <Link href={userLink}>
+        <Link prefetch href={userLink}>
           <UserInfo name={data.user.name} />
         </Link>
-        <Link href={videoLink}>
+        <Link prefetch href={videoLink}>
           <p className="text-sm text-gray-600 line-clamp-1">
             {compactViews} view • {compactDate}
           </p>

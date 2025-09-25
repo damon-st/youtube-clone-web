@@ -2,11 +2,30 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+This project is based from [video](https://www.youtube.com/watch?v=ArmPzvHTcfQ)
+
 Docs for [DrizzelORM](https://orm.drizzle.team/docs/get-started/postgresql-new)
 
 Add [Upstash](https://upstash.com/)
 
 Worflow guie use [Upstash](https://upstash.com/docs/workflow/quickstarts/vercel-nextjs#step-2%3A-run-the-development-server)
+
+Key Features:
+🎥 Advanced video player with quality controls
+🎬 Real-time video processing with Mux
+📝 Automatic video transcription
+🖼️ Smart thumbnail generation
+🤖 AI-powered title and description generation
+🗂️ Custom playlist management
+📱 Responsive design across devices
+💬 Interactive comment system
+👍 Like and subscription system
+🎯 Watch history tracking
+🔐 Authentication system
+🗄️ PostgreSQL with DrizzleORM
+🚀 Next.js 15 & React 19
+🔄 tRPC for type-safe APIs
+💅 TailwindCSS & ShadcnUI styling
 
 First, run the development server:
 

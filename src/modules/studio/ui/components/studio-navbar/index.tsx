@@ -11,7 +11,7 @@ export default function StudioNavbar() {
         {/* Menu and logo */}
         <div className="flex items-center flex-shrink-0">
           <SidebarTrigger />
-          <Link href={"/studio"}>
+          <Link prefetch href={"/studio"} className="hidden md:block">
             <div className="p-4 flex items-center gap-1">
               <Image
                 loading="lazy"

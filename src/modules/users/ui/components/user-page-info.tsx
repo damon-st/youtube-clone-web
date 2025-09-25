@@ -83,7 +83,9 @@ export default function UserPageInfo({ user }: Props) {
             variant={"secondary"}
             className="w-full mt-3 rounded-full"
           >
-            <Link href={`/studio`}>Go to Studio</Link>
+            <Link prefetch href={`/studio`}>
+              Go to Studio
+            </Link>
           </Button>
         ) : (
           <SubscriptionButton
@@ -120,7 +122,9 @@ export default function UserPageInfo({ user }: Props) {
               variant={"secondary"}
               className="mt-3 rounded-full"
             >
-              <Link href={`/studio`}>Go to Studio</Link>
+              <Link prefetch href={`/studio`}>
+                Go to Studio
+              </Link>
             </Button>
           ) : (
             <SubscriptionButton
