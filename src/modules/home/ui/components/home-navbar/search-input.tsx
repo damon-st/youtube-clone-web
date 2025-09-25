@@ -1,11 +1,19 @@
 "use client";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { APP_URL } from "@/constants";
 import { SearchIcon, XIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, useState } from "react";
-
+import { FormEvent, Suspense, useState } from "react";
 export default function SearchInput() {
+  return (
+    <Suspense fallback={<Skeleton className="w-full h-10" />}>
+      <SearchInputSuspense />
+    </Suspense>
+  );
+}
+
+function SearchInputSuspense() {
   const searchParams = useSearchParams();
   const query = searchParams.get("query") || "";
   const categoryId = searchParams.get("categoryId");
